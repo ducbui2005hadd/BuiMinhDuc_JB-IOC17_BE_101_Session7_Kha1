@@ -1,0 +1,3 @@
+Việc lựa chọn index hiệu quả nhất phụ thuộc hoàn toàn vào loại truy vấn. B-Tree là index mặc định và tốt nhất cho các so sánh bằng (=) và so sánh khoảng (>, <, BETWEEN), khiến nó trở nên rất đa dụng. Ngược lại, GIN index (với pg_trgm) là bắt buộc nếu bạn muốn tối ưu hóa các truy vấn LIKE hoặc ILIKE có ký tự đại diện ở đầu (ví dụ: '%Rowling%').
+
+Trong khi đó, Hash index (chỉ dùng cho so sánh =) không được khuyến khích trong PostgreSQL vì B-Tree cũng có thể xử lý các truy vấn = với hiệu suất gần như tương đương, nhưng lại linh hoạt hơn nhiều (hỗ trợ cả so sánh khoảng và sắp xếp). Về mặt lịch sử, Hash index (trước PG 10) cũng không an toàn khi hệ thống bị crash, khiến B-Tree trở thành lựa chọn mặc định, an toàn và hiệu quả hơn cho hầu hết mọi trường hợp.
